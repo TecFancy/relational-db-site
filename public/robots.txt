@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://db.hi-ruofei.com/sitemap-index.xml

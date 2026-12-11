@@ -236,6 +236,17 @@ html {
   font-size: 1.02em;
 }
 
+/* 修正 mermaid 中文多行标签裁切：渲染后的标签在 foreignObject 里，正文的
+   `.sl-markdown-content p { line-height: 1.85 }` 会泄漏进去，而 mermaid 按 1.5 行高
+   估算节点高度，导致多行 CJK 文本的第二行被 foreignObject 裁掉。这里把标签内部
+   的行高（以及默认外边距）固定回 mermaid 期望的 1.5。 */
+pre.mermaid p,
+pre.mermaid div,
+pre.mermaid span {
+  line-height: 1.5;
+  margin: 0;
+}
+
 /* ---------- Mermaid：无 JS 时保留可读的原始代码 ---------- */
 
 pre.mermaid {

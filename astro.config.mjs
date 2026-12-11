@@ -61,6 +61,10 @@ export default defineConfig({
         alt: '关系数据库通用理论',
       },
       customCss: ['./src/styles/katex.css', './src/styles/site.css'],
+      components: {
+        // 首页页面标题与站点标题相同，默认 Head 会输出「标题 | 标题」；用覆盖组件去重。
+        Head: './src/components/Head.astro',
+      },
       social: [
         {
           icon: 'github',
