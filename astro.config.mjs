@@ -50,7 +50,7 @@ export default defineConfig({
     starlight({
       title: '关系数据库通用理论',
       description:
-        '关系模型与键、电商订单建模、订单宽表规范化三篇 DeepTutor 学习资料的静态站；原文一字未改，只做排版。',
+        '关系模型与键、电商订单建模、订单宽表规范化、NULL 与三值逻辑、集合式 SQL 思维、可靠转账六份 DeepTutor 学习资料的静态站；原文一字未改，只做排版。',
       defaultLocale: 'root',
       locales: {
         root: { label: '简体中文', lang: 'zh-CN' },
@@ -77,6 +77,9 @@ export default defineConfig({
         { label: '01 关系模型与键', link: '/model/' },
         { label: '02 电商订单设计', link: '/orders/' },
         { label: '03 订单宽表规范化', link: '/normalization/' },
+        { label: '04 NULL 与三值逻辑', link: '/null/' },
+        { label: '05 集合式 SQL 思维', link: '/queries/' },
+        { label: '06 可靠转账与事务', link: '/transfers/' },
         { label: '学习地图', link: '/map/' },
         { label: '关于本站', link: '/about/' },
       ],

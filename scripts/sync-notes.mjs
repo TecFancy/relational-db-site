@@ -53,6 +53,13 @@ const SOURCE = {
   ordersLower: '2026-12-11-简化电商订单场景的关系数据库设计练习-下.md',
   normalizationUpper: '2026-12-11-订单宽表规范化-从依赖诊断到分解验收-上.md',
   normalizationLower: '2026-12-11-订单宽表规范化-从依赖诊断到分解验收-下.md',
+  nullUpper: '2026-12-11-SQL中NULL与三值逻辑-上.md',
+  nullLower: '2026-12-11-SQL中NULL与三值逻辑-下.md',
+  queriesUpper: '2026-12-11-集合式SQL思维-上.md',
+  queriesLower: '2026-12-11-集合式SQL思维-下.md',
+  transfersUpper: '2026-12-11-可靠转账-事务并发与幂等-上.md',
+  transfersMiddle: '2026-12-11-可靠转账-事务并发与幂等-中.md',
+  transfersLower: '2026-12-11-可靠转账-事务并发与幂等-下.md',
   learningMap: '2026-11-30-数据库通用理论学习地图.html',
 };
 
@@ -88,6 +95,40 @@ const PAGES = [
       { file: SOURCE.normalizationLower, keepHeaderQuote: false },
     ],
     expectedH2: 6, // 上篇 4 节 + 下篇 2 节
+  },
+  {
+    output: 'null.md',
+    title: 'SQL 中 NULL 与三值逻辑：规则、查询语义与结果推导',
+    description:
+      '从具体查询结果讲 NULL 与三值逻辑：UNKNOWN 怎么传播、过滤与空值函数、聚合与子查询里的 NULL，最后用结果预测练习逐行推导。上篇只给题目，下篇才给答案。',
+    sources: [
+      { file: SOURCE.nullUpper, keepHeaderQuote: false },
+      { file: SOURCE.nullLower, keepHeaderQuote: false },
+    ],
+    expectedH2: 8, // 上篇 6 节（含「第一部分：只给题目」）+ 下篇 2 节
+  },
+  {
+    output: 'queries.md',
+    title: '集合式 SQL 思维：客户—订单—订单明细递进统计训练',
+    description:
+      '用客户—订单—订单明细的递进统计训练集合式 SQL 思维：结果集与粒度、连接方向与行数膨胀、分组去重，以及 WHERE 与 HAVING 的过滤顺序。上下两篇合并为一页。',
+    sources: [
+      { file: SOURCE.queriesUpper, keepHeaderQuote: false },
+      { file: SOURCE.queriesLower, keepHeaderQuote: false },
+    ],
+    expectedH2: 7, // 上篇 4 节 + 下篇 3 节
+  },
+  {
+    output: 'transfers.md',
+    title: '面向应用开发的可靠转账：事务、并发与幂等实践',
+    description:
+      '从转账案例建立事务基线，复现并发异常并分层防护；死锁治理与退避重试；幂等设计与可靠转账集成；最后用渐进实验做可靠性验收。三篇合并为一页。',
+    sources: [
+      { file: SOURCE.transfersUpper, keepHeaderQuote: false },
+      { file: SOURCE.transfersMiddle, keepHeaderQuote: false },
+      { file: SOURCE.transfersLower, keepHeaderQuote: false },
+    ],
+    expectedH2: 7, // 上篇 3 节 + 中篇 2 节 + 下篇 2 节
   },
 ];
 

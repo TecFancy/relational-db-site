@@ -4,7 +4,7 @@
 
 ## 硬性规则
 
-1. **内容不许手改。** 三篇正文（`src/content/docs/model.md`、`orders.md`、`normalization.md`）由 `scripts/sync-notes.mjs` 从工作空间 `notes/relational-db/` 生成，只做格式转换、不改字。要改内容先改 notes 原文，再 `npm run sync:notes`。生成页头部的注释、frontmatter、合并后的章节编号都是脚本产物，不手改。
+1. **内容不许手改。** 六篇正文（`src/content/docs/model.md`、`orders.md`、`normalization.md`、`null.md`、`queries.md`、`transfers.md`）由 `scripts/sync-notes.mjs` 从工作空间 `notes/relational-db/` 生成，只做格式转换、不改字。要改内容先改 notes 原文，再 `npm run sync:notes`。生成页头部的注释、frontmatter、合并后的章节编号都是脚本产物，不手改。
 2. **构建不许联网。** 不引入 Google Fonts、CDN、远程 OG 图、统计脚本或任何构建期 fetch。字体用系统 CJK 栈，KaTeX/字体随 npm 包打包。新增依赖前先确认 `unshare -rn npm run build` 能过。
 3. **不碰 `.github/`。** 部署（GitHub Actions → rsync → 服务器 Caddy）由部署侧维护，本仓库只负责站点代码与 `dist/` 产物。
 4. **提交前跑 `npm run verify`**（`astro check` + 构建 + 链接/锚点/引用/外部资源检查）。构建产物 `dist/`、`.astro/`、`node_modules/` 不进 git。
@@ -28,7 +28,7 @@
 
 ## 信息架构（侧栏顺序固定）
 
-`/` 首页 → `/model/` 01 关系模型与键 → `/orders/` 02 电商订单设计（上下篇合并） → `/normalization/` 03 订单宽表规范化（上下篇合并） → `/map/` 学习地图 → `/about/` 关于本站。
+`/` 首页 → `/model/` 01 关系模型与键 → `/orders/` 02 电商订单设计（上下篇合并） → `/normalization/` 03 订单宽表规范化（上下篇合并） → `/null/` 04 NULL 与三值逻辑（上下篇合并） → `/queries/` 05 集合式 SQL 思维（上下篇合并） → `/transfers/` 06 可靠转账与事务（三篇合并） → `/map/` 学习地图 → `/about/` 关于本站。
 
 ## 两个关键机制
 
