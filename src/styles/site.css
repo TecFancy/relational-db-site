@@ -1,0 +1,445 @@
+/*
+ * site.css —— 全站阅读体验。
+ * 原则：中文长文优先；只用系统字体（含 CJK 栈），不引入任何外部字体或 CDN；
+ * 窄屏不横向溢出；KaTeX / Mermaid / 表格都给出可读的降级。
+ */
+
+/* ---------- 基础：中文系统字体栈与长文排版 ---------- */
+
+:root {
+  --sl-font: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', 'Source Han Sans SC', 'WenQuanYi Micro Hei', sans-serif;
+  --sl-font-mono: ui-monospace, SFMono-Regular, 'SF Mono', 'Cascadia Code', Menlo, Consolas,
+    'Liberation Mono', monospace;
+  --sl-content-width: 48rem;
+  --sl-text-body: 1.0625rem;
+  --sl-line-height: 1.85;
+}
+
+html {
+  /* 防止任何子元素把整页顶出横向滚动条；具体溢出用容器内滚动解决。 */
+  overflow-x: clip;
+}
+
+.sl-markdown-content {
+  font-size: 1.0625rem;
+  line-height: 1.85;
+  letter-spacing: 0.01em;
+}
+
+.sl-markdown-content p,
+.sl-markdown-content li {
+  line-height: 1.85;
+}
+
+.sl-markdown-content p {
+  margin-block: 0.9em;
+}
+
+/* 正文中的加粗在长文里更明显一点。 */
+.sl-markdown-content strong {
+  font-weight: 650;
+}
+
+/* 章节标题：长文里用分隔线拉开层次。 */
+.sl-markdown-content h2 {
+  margin-top: 3.2rem;
+  padding-top: 1.4rem;
+  border-top: 1px solid var(--sl-color-hairline, var(--sl-color-gray-6));
+  font-size: 1.45rem;
+  line-height: 1.45;
+}
+
+.sl-markdown-content h3 {
+  margin-top: 2.2rem;
+  font-size: 1.15rem;
+  line-height: 1.5;
+}
+
+.sl-markdown-content h4 {
+  margin-top: 1.8rem;
+}
+
+/* 行内代码不要挤压中文行距。 */
+.sl-markdown-content code:not(pre code) {
+  font-size: 0.9em;
+  padding: 0.12em 0.34em;
+  border-radius: 0.3rem;
+}
+
+/* 来源引用块（原文文件头的「来源：DeepTutor 会话…」）。 */
+.sl-markdown-content blockquote {
+  margin: 1.75rem 0;
+  padding: 0.9rem 1.15rem;
+  border-inline-start: 3px solid var(--sl-color-accent, #38bdf8);
+  border-radius: 0 0.5rem 0.5rem 0;
+  background: var(--sl-color-gray-7, rgba(148, 163, 184, 0.08));
+  color: var(--sl-color-gray-2, inherit);
+  font-size: 0.95rem;
+  line-height: 1.75;
+}
+
+.sl-markdown-content blockquote p {
+  margin-block: 0.35em;
+}
+
+/* ---------- 表格：窄屏容器内横向滚动，不撑破页面 ---------- */
+
+/* 构建时由 rehype-table-scroll 给每个 <table> 套一层 .table-scroll。 */
+.table-scroll {
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-block: 1.6rem;
+  /* 横向滚动时留一点底部空间，避免滚动条压住最后一行。 */
+  padding-bottom: 0.25rem;
+}
+
+.sl-markdown-content .table-scroll table {
+  /* 覆盖 Starlight 的 display:block，让单元格保持正常表格布局、宽度由内容决定。 */
+  display: table;
+  width: auto;
+  min-width: 100%;
+  max-width: none;
+  overflow: visible;
+  margin: 0;
+}
+
+.sl-markdown-content .table-scroll table:not(:where(.not-content *)) {
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.sl-markdown-content .table-scroll th,
+.sl-markdown-content .table-scroll td {
+  max-width: 26rem;
+}
+
+/* 这些表格的第一列基本都是短标签（客户 / 商品 / 订单 / customers…），
+ * 不允许中文逐字换行，否则窄屏会被压成一字一行。 */
+.sl-markdown-content .table-scroll th:first-child,
+.sl-markdown-content .table-scroll td:first-child {
+  white-space: nowrap;
+}
+
+/* ---------- 代码块 ---------- */
+
+.expressive-code {
+  max-width: 100%;
+}
+
+.expressive-code pre {
+  overflow-x: auto;
+}
+
+
+/* ---------- SQL 代码块行号 ----------
+ * 这版 Starlight/Expressive Code 没有行号开关，但每行都带一个空的 .gutter 网格位；
+ * 用纯 CSS 计数器把行号填进 gutter：不依赖 JS，复制按钮仍由 Expressive Code 提供。
+ */
+.expressive-code pre[data-language='sql'] {
+  counter-reset: ec-sql-line;
+}
+
+.expressive-code pre[data-language='sql'] .ec-line {
+  counter-increment: ec-sql-line;
+}
+
+.expressive-code pre[data-language='sql'] .ec-line::before {
+  content: counter(ec-sql-line);
+  grid-area: gutter;
+  padding-inline: 0.7rem 0.9rem;
+  color: var(--ec-gtrFg, #94a3b8);
+  font-size: 0.85em;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  opacity: 0.75;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* ---------- 引用标记：可点击上标 ---------- */
+
+.cite {
+  font-size: 0.72em;
+  line-height: 0;
+  vertical-align: super;
+  white-space: nowrap;
+}
+
+.cite a {
+  text-decoration: none;
+  padding: 0 0.12em;
+  border-radius: 0.2rem;
+  color: var(--sl-color-text-accent, #0ea5e9);
+  font-variant-numeric: tabular-nums;
+}
+
+.cite a:hover,
+.cite a:focus-visible {
+  text-decoration: underline;
+  background: var(--sl-color-accent-low, rgba(14, 165, 233, 0.15));
+}
+
+/* 参考资料块：点引用跳过来时高亮条目，方便确认落到哪一条。 */
+.sl-markdown-content details {
+  margin: 2.25rem 0;
+  padding: 0.85rem 1.15rem;
+  border: 1px solid var(--sl-color-hairline, var(--sl-color-gray-6));
+  border-radius: 0.65rem;
+  background: var(--sl-color-gray-7, rgba(148, 163, 184, 0.06));
+}
+
+.sl-markdown-content details > summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--sl-color-white, inherit);
+}
+
+.sl-markdown-content details[open] > summary {
+  margin-bottom: 0.6rem;
+}
+
+.sl-markdown-content #references {
+  font-size: 0.92rem;
+  line-height: 1.7;
+}
+
+.sl-markdown-content #references ol {
+  padding-inline-start: 1.5rem;
+}
+
+.sl-markdown-content #references li {
+  margin-block: 0.45rem;
+}
+
+.sl-markdown-content #references a {
+  word-break: break-word;
+}
+
+.sl-markdown-content #references li:target {
+  outline: 2px solid var(--sl-color-accent, #38bdf8);
+  outline-offset: 0.35rem;
+  border-radius: 0.35rem;
+  background: var(--sl-color-accent-low, rgba(56, 189, 248, 0.16));
+}
+
+/* ---------- 数学公式：长公式自己横向滚动 ---------- */
+
+.katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.4rem;
+}
+
+.katex {
+  font-size: 1.02em;
+}
+
+/* ---------- Mermaid：无 JS 时保留可读的原始代码 ---------- */
+
+pre.mermaid {
+  white-space: pre-wrap;
+  word-break: break-word;
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--sl-color-hairline, var(--sl-color-gray-6));
+  border-radius: 0.65rem;
+  background: var(--sl-color-gray-7, rgba(148, 163, 184, 0.08));
+  font-family: var(--sl-font-mono);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* JS 渲染成功后 astro-mermaid 会加 data-processed；此时去掉代码块外观。 */
+pre.mermaid[data-processed] {
+  white-space: normal;
+  padding: 0.5rem 0;
+  border: 0;
+  background: transparent;
+}
+
+pre.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 首页 ---------- */
+
+.entry-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1rem;
+  margin: 1.5rem 0 2.5rem;
+}
+
+.entry-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1.25rem 1.35rem;
+  border: 1px solid var(--sl-color-hairline, var(--sl-color-gray-6));
+  border-radius: 0.8rem;
+  background: var(--sl-color-black, #fff);
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.15s ease, transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.entry-card:hover,
+.entry-card:focus-visible {
+  border-color: var(--sl-color-accent, #38bdf8);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+}
+
+.entry-card .entry-index {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--sl-color-text-accent, #0ea5e9);
+}
+
+.entry-card h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  line-height: 1.45;
+}
+
+.entry-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+.entry-card .entry-more {
+  margin-top: auto;
+  padding-top: 0.35rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sl-color-text-accent, #0ea5e9);
+}
+
+.start-path {
+  counter-reset: step;
+  display: grid;
+  gap: 0.85rem;
+  margin: 1.25rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.start-path li {
+  counter-increment: step;
+  position: relative;
+  padding: 0.9rem 1.1rem 0.9rem 3.1rem;
+  border: 1px solid var(--sl-color-hairline, var(--sl-color-gray-6));
+  border-radius: 0.65rem;
+  line-height: 1.7;
+}
+
+.start-path li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 1rem;
+  top: 0.95rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--sl-color-accent, #38bdf8);
+  color: #0f172a;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.start-path strong {
+  display: block;
+  margin-bottom: 0.15rem;
+}
+
+.fidelity-note {
+  margin: 2.5rem 0 1rem;
+  padding: 1rem 1.2rem;
+  border: 1px dashed var(--sl-color-hairline, var(--sl-color-gray-6));
+  border-radius: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+/* 首页 splash hero 的说明文字行宽。 */
+.hero .copy {
+  max-width: 46rem;
+}
+
+/* ---------- 学习地图：整页 iframe ---------- */
+
+.map-page {
+  width: 100%;
+}
+
+/* Starlight 的内容列默认有宽度上限，地图页放开，让 iframe 接近整页。 */
+body:has(.map-page) .sl-markdown-content {
+  max-width: none;
+}
+
+.map-frame {
+  display: block;
+  width: 100%;
+  height: calc(100vh - 15.5rem);
+  min-height: 540px;
+  border: 1px solid var(--sl-color-hairline, var(--sl-color-gray-6));
+  border-radius: 0.75rem;
+  background: #f4f7fb;
+}
+
+.map-hint {
+  margin-top: 0.75rem;
+  font-size: 0.88rem;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+/* ---------- 关于页 ---------- */
+
+.about-meta {
+  font-size: 0.92rem;
+  color: var(--sl-color-gray-2, #475569);
+}
+
+/* ---------- 窄屏细节 ---------- */
+
+@media (max-width: 50rem) {
+  .sl-markdown-content {
+    font-size: 1rem;
+    line-height: 1.8;
+  }
+
+  .sl-markdown-content h2 {
+    margin-top: 2.5rem;
+    font-size: 1.3rem;
+  }
+
+  /* 窄屏：列不换行，整表在 .table-scroll 里横向滚动，行高保持紧凑。 */
+  .sl-markdown-content .table-scroll {
+    font-size: 0.88rem;
+  }
+
+  .sl-markdown-content .table-scroll th,
+  .sl-markdown-content .table-scroll td {
+    max-width: none;
+    white-space: nowrap;
+  }
+
+  .map-frame {
+    height: calc(100vh - 13rem);
+    min-height: 460px;
+  }
+
+  .entry-grid {
+    grid-template-columns: 1fr;
+  }
+}

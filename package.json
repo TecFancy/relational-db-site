@@ -1,0 +1,28 @@
+{
+  "name": "relational-db-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "关系数据库通用理论学习站（Astro Starlight 静态站）",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "sync:notes": "node scripts/sync-notes.mjs",
+    "verify": "astro check && astro build && node scripts/check-links.mjs"
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.5.0",
+    "astro-mermaid": "^2.2.2",
+    "katex": "^0.16.22",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^5.9.3"
+  }
+}

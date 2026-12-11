@@ -1,0 +1,13 @@
+# 构建与本地产物
+node_modules/
+dist/
+.astro/
+
+# 本机工具产生的缓存
+.playwright-cli/
+.npm/
+.data/
+
+# 编辑器 / 系统
+.DS_Store
+*.log

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 360" role="img" aria-labelledby="title desc">
+  <title id="title">关系模型示意：客户、订单、订单明细与商品</title>
+  <desc id="desc">客户与订单一对多，订单与商品多对多，通过订单明细连接。</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e293b"/>
+    </linearGradient>
+  </defs>
+  <rect width="560" height="360" rx="24" fill="url(#bg)"/>
+  <g fill="none" stroke="#7dd3fc" stroke-width="2.5" stroke-linecap="round">
+    <path d="M150 96h60"/>
+    <path d="M300 96h60"/>
+    <path d="M230 128v84"/>
+    <path d="M300 212h-60"/>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="17" fill="#e2e8f0">
+    <rect x="60" y="72" width="90" height="48" rx="10" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="105" y="101" text-anchor="middle" font-weight="600">customers</text>
+
+    <rect x="210" y="72" width="90" height="48" rx="10" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="255" y="101" text-anchor="middle" font-weight="600">orders</text>
+
+    <rect x="360" y="72" width="120" height="48" rx="10" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="420" y="101" text-anchor="middle" font-weight="600">order_items</text>
+
+    <rect x="210" y="212" width="90" height="48" rx="10" fill="#164e63" stroke="#22d3ee" stroke-width="1.5"/>
+    <text x="255" y="241" text-anchor="middle" font-weight="600">products</text>
+  </g>
+  <g font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="12" fill="#94a3b8">
+    <text x="150" y="62" text-anchor="middle">1 : N</text>
+    <text x="330" y="62" text-anchor="middle">N : 1</text>
+    <text x="260" y="172" text-anchor="middle">PK / FK</text>
+    <text x="150" y="300" text-anchor="middle">一个客户可以有多个订单</text>
+  </g>
+</svg>

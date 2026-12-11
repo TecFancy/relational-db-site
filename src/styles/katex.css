@@ -1,0 +1,2 @@
+/* KaTeX 的样式与字体都来自本地依赖（node_modules/katex），构建时被打进 _astro/，不访问外网。 */
+@import 'katex/dist/katex.min.css';
